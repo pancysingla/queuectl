@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+queuectl.db
+workers.json
+config.json
+job_logs/
+.env
+
