@@ -27,7 +27,9 @@ ENV/
 env/
 
 # QueueCTL specific
-queuectl.db
+# Note: queuectl/ package folder should be tracked (not ignored)
+# Only ignore the database file, not the package directory
+/queuectl.db
 config.json
 workers.json
 job_logs/
