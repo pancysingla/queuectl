@@ -56,8 +56,11 @@ def status():
     Show summary of job states & active workers
     """
     s = stats()
-    for k,v in s.items():
-        typer.echo(f"{k}: {v}")
+    # Format output nicely
+    typer.echo("Job Status Summary:")
+    typer.echo("-" * 30)
+    for k, v in s.items():
+        typer.echo(f"  {k}: {v}")
 
 
 @app.command("list")
@@ -112,12 +115,18 @@ def config_cmd(action: str = typer.Argument(..., help="set/get"), key: str = typ
         if not key or value is None:
             typer.echo("Provide key and value")
             raise typer.Exit(code=1)
+        # Map CLI-friendly names to internal config keys
+        key_mapping = {
+            "max-retries": "default_max_retries",
+            "max_retries": "default_max_retries",
+        }
+        internal_key = key_mapping.get(key, key)
         # try cast to int if possible
         try:
             v = int(value)
         except:
             v = value
-        set_config(key, v)
+        set_config(internal_key, v)
         typer.echo(f"Set {key} = {v}")
     elif act == "get":
         cfg = get_config()
